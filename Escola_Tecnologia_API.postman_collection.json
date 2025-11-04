@@ -1,0 +1,354 @@
+{
+  "info": {
+    "name": "API Escola de Tecnologia",
+    "description": "Collection completa da API de gerenciamento de escola de tecnologia",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Autenticação",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Cursos",
+      "item": [
+        {
+          "name": "Criar Curso",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Java Básico\",\n  \"descricao\": \"Introdução à programação Java\",\n  \"cargaHoraria\": 40,\n  \"nivel\": \"INICIANTE\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/cursos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "cursos"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar Todos os Cursos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cursos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "cursos"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar Curso por ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cursos/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "cursos", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar Cursos por Nome",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cursos/buscar?nome=Java",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "cursos", "buscar"],
+              "query": [
+                {
+                  "key": "nome",
+                  "value": "Java"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar Cursos por Nível",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cursos/nivel/INICIANTE",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "cursos", "nivel", "INICIANTE"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizar Curso",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Java Básico - Atualizado\",\n  \"descricao\": \"Introdução completa à programação Java\",\n  \"cargaHoraria\": 50,\n  \"nivel\": \"INICIANTE\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/cursos/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "cursos", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deletar Curso",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cursos/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "cursos", "1"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Alunos",
+      "item": [
+        {
+          "name": "Criar Aluno",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"João Silva\",\n  \"email\": \"joao.silva@email.com\",\n  \"cpf\": \"12345678900\",\n  \"dataNascimento\": \"2000-01-15\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/alunos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "alunos"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar Todos os Alunos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/alunos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "alunos"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar Aluno por ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/alunos/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "alunos", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar Alunos por Nome",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/alunos/buscar?nome=João",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "alunos", "buscar"],
+              "query": [
+                {
+                  "key": "nome",
+                  "value": "João"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar Aluno por CPF",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/alunos/cpf/12345678900",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "alunos", "cpf", "12345678900"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizar Aluno",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"João Silva Santos\",\n  \"email\": \"joao.silva@email.com\",\n  \"cpf\": \"12345678900\",\n  \"dataNascimento\": \"2000-01-15\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/alunos/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "alunos", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deletar Aluno",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/alunos/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "alunos", "1"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
